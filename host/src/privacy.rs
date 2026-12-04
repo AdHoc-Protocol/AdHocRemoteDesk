@@ -1,0 +1,101 @@
+// The privacy mode: the screen of the machine goes black for whoever sits at it, and its own mouse and keyboard do nothing - the
+// viewer still sees and controls it. The viewer that controls turns it on ( `PrivacyRequest` ), if the user of the machine lets
+// the viewers ( `--deny privacy` does not ); it goes off when that viewer no longer controls - it left, or another took the control.
+// Every viewer is told of each change: `Privacy`. How the screen is covered and the input stopped is the system's: Windows only,
+// `os::privacy`.
+
+use std::sync::{Arc, Mutex};
+
+use crate::gen::__::*;
+use crate::gen::session::{actor0, Actor0, Connection};
+
+/// The viewer that turned the mode on: the address of its connection - the mode is on while it is set.
+static OWNER: Mutex<Option<usize>> = Mutex::new(None);
+
+pub fn register() {
+    actor0::working::on_receive_d::Viewer_PrivacyRequest.add(on_request);
+}
+
+fn state() -> Machine_Privacy_State {
+    if OWNER.lock().unwrap().is_some() {
+        Machine_Privacy_State::ON
+    } else if supported() {
+        Machine_Privacy_State::OFF
+    } else {
+        Machine_Privacy_State::NOT_SUPPORTED
+    }
+}
+
+/// Tells the viewer on `conn` how the mode is: at its login.
+pub fn tell(conn: &Arc<Connection>) { send(conn, state()); }
+
+fn send(conn: &Connection, state: Machine_Privacy_State) {
+    actor0::working::transmitter::send_machine_privacy(Machine_Privacy::new(state), conn);
+}
+
+/// Every viewer is told.
+fn tell_all(state: Machine_Privacy_State) {
+    for conn in crate::session::viewers() {
+        send(&conn, state);
+    }
+}
+
+fn on_request(request: Viewer_PrivacyRequest, conn: &Connection, _actor: &Actor0) {
+    if !crate::session::controls(conn) {
+        return;
+    }
+    let mut owner = OWNER.lock().unwrap();
+    if !request.on {
+        if owner.take().is_some() {
+            off();
+            say!("🕶️", News, "Privacy off: this screen and this mouse and keyboard work again");
+        }
+        drop(owner);
+        return tell_all(state());
+    }
+    if owner.is_some() {
+        return send(conn, Machine_Privacy_State::ON);
+    }
+    if !crate::session::allowed().privacy {
+        return send(conn, state());
+    }
+    if !supported() {
+        return send(conn, Machine_Privacy_State::NOT_SUPPORTED);
+    }
+    if !on() {
+        say!("🕶️", Bad, "Privacy cannot be turned on");
+        return send(conn, Machine_Privacy_State::FAILED);
+    }
+    *owner = Some(conn as *const Connection as usize);
+    say!("🕶️", News, "Privacy on: the viewer works, this screen is black, this mouse and keyboard do nothing");
+    drop(owner);
+    tell_all(Machine_Privacy_State::ON);
+}
+
+/// The control passed, or the viewer that controlled left: the mode of a viewer that no longer controls goes off, and `viewers` -
+/// those in now - are told. Called under the lock of the audience: it locks nothing of the session.
+pub fn control_changed(viewers: &mut dyn Iterator<Item = &Connection>) {
+    let mut owner = OWNER.lock().unwrap();
+    let Some(was) = *owner else { return };
+    let still = crate::session::controller().is_some_and(|c| Arc::as_ptr(&c) as usize == was);
+    if still {
+        return;
+    }
+    *owner = None;
+    off();
+    say!("🕶️", News, "Privacy off: the viewer that turned it on no longer controls");
+    drop(owner);
+    for conn in viewers {
+        send(conn, Machine_Privacy_State::OFF);
+    }
+}
+
+#[cfg(windows)]
+use crate::os::privacy::{off, on, supported};
+
+#[cfg(not(windows))]
+fn supported() -> bool { false }
+#[cfg(not(windows))]
+fn on() -> bool { false }
+#[cfg(not(windows))]
+fn off() {}
