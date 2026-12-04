@@ -503,8 +503,13 @@ Tr7kQ2xZp4Lm9sWd🌐Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐40000👉
 
 Here 🌐 comes after the password instead of 👉. It tells the program to read the relay's address:
 
-- Between the 🌐 signs: a read key, 👉, and the relay that keeps the address, with its port.
+- Between the 🌐 signs: a read key, 👉, and the relay that keeps the address, with its port. You can also paste there the line
+  that the relay of a fixed address gave for this relay, as it is: `✏️Wk3vB9xQm5Tz2Lpe👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000`.
+  The program keeps the read key and the relay, and leaves out the write key.
 - After the last 🌐: the relay's port of requests, 40000.
+
+💡 When you give the relay by its address alone, the program shows this form once, under the line that it sends you, with
+the port of requests filled in.
 
 The program reads the address at 198.51.100.9, port 40000. It reads the address again every 30 seconds and follows it. When the
 line names several relays that keep the address, each between its 🌐 signs, the program asks them in turn.

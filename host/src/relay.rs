@@ -94,8 +94,21 @@ impl Relay {
     /// A line as its owner gives it - the page of AdHoc Relay copies it so: `Tr7kQ2xZp4Lm9sWd👉router.example.org:40000👉`,
     /// `Fx2pL8wNq7Rk3mZa🌐Rk8mP2qLx3Vb7NtY👉203.0.113.7:40000🌐...🌐40000👉` - apart, in the signs of the keyboard: the key, when it is
     /// there, and the rest, from the first `>` or `@` on. A key has no 👉 or 🌐, nor a name or an address.
+    /// Between its 🌐 the line that a relay of a fixed address gave for this one may stand as it is, `✏️<write key>👀<read key>👉<relay>:<port>`:
+    /// the read key and where stay, the write key goes - it is of the relay that writes, not of who reads.
     pub fn given(text: &str) -> (Option<String>, String) {
         let text = plain(text);
+        let text = text.split('@').enumerate().map(|(i, part)| {
+            if i == 0 {
+                return part;
+            }
+            let read = part.trim_start();
+            let read = match read.strip_prefix('!').and_then(|w| Some((w.get(..KEY)?, w.get(KEY..)?))) {
+                Some((write, rest)) if Self::key(write).is_some() && rest.starts_with('?') => rest,
+                _ => read,
+            };
+            read.strip_prefix('?').unwrap_or(part)
+        }).collect::<Vec<_>>().join("@");
         match text.find(['>', '@']) {
             Some(i) if i > 0 => (Some(text[..i].to_string()), text[i..].to_string()),
             _ => (None, text),
@@ -223,6 +236,11 @@ pub fn start(relay: Relay, server: Server, id: Option<[u8; 8]>, pass: String) {
             say!("💡", Quiet, "A page that came over HTTPS cannot read where the relay is: it takes the line of the address now, {now}");
         } else if reads.is_some() {
             say!("💡", Warn, "This line changes with the address of the relay. One line for good: Reads over HTTP on the relay that keeps its address, Settings > Ports");
+        } else if let (Where::Point(_, asks), true) = (&at, shown.is_empty()) {
+            // a relay given by its address may be one whose address changes and is kept by a relay of a fixed address: its owner gave
+            // the address alone. Read there, the line of the viewer stays the same - the form to give in place of it, said once
+            say!("💡", Quiet, "Does the address of this relay change, and does it write it to a relay of a fixed address? Then give the relay as 🌐<the line of that relay>🌐{asks}👉, and the line stays the same as the address changes");
+            say!("💡", Quiet, "Between the 🌐: the line that relay gave for this one, as it is - 🌐✏️Wk3vB9xQm5Tz2Lpe👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐{asks}👉. Its write key is not kept");
         }
         say!("👀", Wait, "Waiting for whoever connects…");
         if shown.is_empty() {
@@ -440,6 +458,14 @@ mod tests {
         assert_eq!(relay.at.line(), "@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@Hx4nT7wAe2Kq9VsM>s2.example.org:40001@41000>");
         assert_eq!(Relay::given(&relay.at.line()), (None, relay.at.line()));
         assert_eq!(Relay::place(&relay.at.line()), Ok(relay.at.clone()));
+        // between the 🌐, the line a relay of a fixed address gave for this one, as it is: its read key and where stay, the write key goes
+        let read = "@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@40000>".to_string();
+        assert_eq!(Relay::given("Tr7kQ2xZp4Lm9sWd🌐✏️Wk3vB9xQm5Tz2Lpe👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐40000👉"), (Some("Tr7kQ2xZp4Lm9sWd".into()), read.clone()));
+        assert_eq!(Relay::given("🌐 👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐40000👉"), (None, read.clone()));
+        assert_eq!(Relay::place(&Relay::given("🌐✏️Wk3vB9xQm5Tz2Lpe👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐40000👉").1).unwrap().line(), read);
+        // a write key of 8, or with no read key after it: not taken apart, the line is wrong as it was
+        assert!(Relay::place(&Relay::given("🌐✏️Wk3vB9xQ👀Rk8mP2qLx3Vb7NtY👉198.51.100.9:40000🌐40000👉").1).is_err());
+        assert!(Relay::place(&Relay::given("🌐✏️Wk3vB9xQm5Tz2Lpe👉198.51.100.9:40000🌐40000👉").1).is_err());
         // the line of the viewer: the same reads, the port of meeting last ( docs/client-lines.tsv of AdHoc Relay ); a relay itself - none
         assert_eq!(relay.at.client(41933).as_deref(), Some("@Rk8mP2qLx3Vb7NtY>198.51.100.9:40000@Hx4nT7wAe2Kq9VsM>s2.example.org:40001@41933>"));
         assert_eq!(Relay::of("Tr7kQ2xZp4Lm9sWd", "router.example.org").unwrap().at.client(41933), None);
