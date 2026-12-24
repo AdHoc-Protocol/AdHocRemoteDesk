@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日本語。用語はページ（viewer/src/i18n/ja.ts）に合わせています：接続コード、トークン、リレー、閲覧者、リモート コンピューター。 -->
+<resources>
+    <string name="control_label">AdHoc RemoteDesk：ページからの操作</string>
+    <string name="control_about">AdHoc RemoteDesk の閲覧ページが、このスマートフォンの画面を表示している間、スマートフォンを操作できるようにします：タップとスワイプ、「戻る」「ホーム」「最近使用したアプリ」ボタン、フォーカスのある入力欄への文字入力。AdHoc RemoteDesk が画面を表示していない間は、何もしません。</string>
+
+    <string name="send_label">コンピューターへ送る</string>
+
+    <string name="head_tagline">このスマートフォンをコンピューターに表示</string>
+    <string name="ways_title">どの方法で接続されますか？</string>
+    <string name="way_wifi">同じ Wi-Fi</string>
+    <string name="way_wifi_when">自宅またはオフィス</string>
+    <string name="way_internet">インターネット</string>
+    <string name="way_internet_when">パブリック アドレス</string>
+    <string name="way_relay">リレー</string>
+    <string name="way_direct">直接接続</string>
+    <string name="way_direct_when">設定不要</string>
+
+    <string name="relay_title">リレー（所有者から渡された形式のまま）</string>
+    <string name="relay_password_hint">リレーのパスワードまたは鍵：16 文字</string>
+    <string name="relay_missing">リレーを、所有者から渡された形式のまま 1 行で入力してください：%1$s</string>
+
+    <string name="browse_title">ページ内のファイル</string>
+    <string name="browse_about">このスマートフォンを操作している閲覧者が、フォルダーを表示し、ファイルを取り出したり、フォルダーにファイルを入れたりできます。オンにしない限りオフです。</string>
+    <string name="modify_title">ページでファイルを変更</string>
+    <string name="modify_about">このスマートフォンを操作している閲覧者は、ファイルやフォルダーの名前の変更、移動、コピーもできます。削除はできません：スマートフォンには移す先のごみ箱がありません。オンにしない限りオフです。</string>
+
+    <string name="saving_title">省電力</string>
+    <string name="saving_about">映像は小さく遅くなり、静止した画面はあまり送られないため、映像が動き出すのが少し遅れます。自動：バッテリー残量が %1$d%% 以下、またはバッテリー セーバーの使用中にオン。充電中はオフ。</string>
+    <string name="saving_off">オフ</string>
+    <string name="saving_auto">自動</string>
+    <string name="saving_on">オン</string>
+    <string name="saving_state_on">省電力：オン</string>
+    <string name="saving_state_off">省電力：オフ</string>
+    <string name="saving_battery">バッテリー残量は %1$d%%</string>
+    <string name="saving_charging">充電中</string>
+    <string name="saving_power_save">バッテリー セーバーがオン</string>
+    <string name="list_separator">"、"</string>
+
+    <string name="show_screen">▶   この画面を表示</string>
+    <string name="new_token">🔑  新しいトークン：これまでに渡した接続コードでは入れなくなります</string>
+    <string name="new_token_done">新しいトークンにしました：これまでに渡した接続コードでは入れません。新しい接続コードは次の開始時に表示されます</string>
+    <string name="hint_denied">Android が画面の表示を許可しませんでした：もう一度押して、画面全体を選んでください</string>
+
+    <string name="starting">開始しています…</string>
+    <string name="shown_title">この画面を表示中</string>
+    <string name="line_title">接続する相手にこの接続コードを送ってください</string>
+    <string name="copy">コピー</string>
+    <string name="share">共有</string>
+    <string name="line_copied">接続コードをクリップボードにコピーしました</string>
+    <string name="line_send">接続コードを送る</string>
+    <string name="answer_hint">ページの返答を貼り付け：rd1o.…</string>
+    <string name="connect">接続</string>
+    <string name="details_closed">詳細  ▾</string>
+    <string name="details_open">詳細  ▴</string>
+    <string name="stop">停止</string>
+
+    <string name="setup_title">セットアップを完了（1 回だけ）</string>
+    <string name="how_on_phone">このスマートフォンでの手順は？</string>
+    <string name="allow">許可</string>
+    <string name="turn_on">オンにする</string>
+    <string name="control_title">ページから操作</string>
+    <string name="control_how">タップ、キー、スマートフォンのボタン。\nユーザー補助 › 一番下：ダウンロードしたアプリ › AdHoc RemoteDesk › オン</string>
+    <string name="control_grey">スイッチがグレーですか？ 設定 › アプリ › AdHoc RemoteDesk › ⋮ › 制限付き設定を許可</string>
+    <string name="marks_title">画面上のマーク</string>
+    <string name="marks_about">閲覧者が描く線や円。タップする場所を示します</string>
+    <string name="files_title">スマートフォンのすべてのファイル</string>
+    <string name="files_about">「ページ内のファイル」に必要です：Android は、アプリにストレージのフォルダーだけを見せ、他のアプリのファイルは見せません。許可しない場合、ページから見えるのはこのアプリのフォルダー、Download、Documents だけです。Android が専用の画面で確認します：AdHoc RemoteDesk › オン</string>
+
+    <string name="search_control">ダウンロードしたアプリのユーザー補助をオンにする方法</string>
+    <string name="search_restricted">アプリの制限付き設定を許可する方法</string>
+    <string name="search_files">アプリにすべてのファイルへのアクセスを許可する方法</string>
+    <string name="search_overlay">アプリを他のアプリの上に重ねて表示できるようにする方法</string>
+
+    <string name="channel_name">画面の表示</string>
+    <string name="notify_title">AdHoc RemoteDesk がこの画面を表示中</string>
+    <string name="notify_text">接続コードを持つ相手に表示しています</string>
+    <string name="notify_send">クリップボードを送る</string>
+    <string name="ended_title">AdHoc RemoteDesk はこの画面を表示しなくなりました</string>
+    <string name="ended_text">スマートフォンがロックされたか、表示が停止されました：もう一度表示するには AdHoc RemoteDesk を開いてください</string>
+
+    <string name="send_start_first_text">先に AdHoc RemoteDesk を開始してください：コンピューターはそこからテキストを受け取ります</string>
+    <string name="send_start_first_picture">先に AdHoc RemoteDesk を開始してください：コンピューターはそこから画像を受け取ります</string>
+    <string name="send_no_text">送信するテキストがありません</string>
+    <string name="send_no_picture">送信する画像がありません</string>
+    <string name="send_too_large">画像が 16 MB を超えています：ファイルとして送ってください</string>
+    <string name="send_text_done">コンピューターに送りました：コンピューターで貼り付けてください</string>
+    <string name="send_picture_done">画像をコンピューターに送りました：コンピューターで貼り付けてください</string>
+
+    <string name="storage_internal">内部ストレージ</string>
+</resources>

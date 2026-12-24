@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Français. Termes de la page (viewer/src/i18n/fr.ts) : code de connexion, jeton, relais, observateur, ordinateur distant. -->
+<resources>
+    <string name="control_label">AdHoc RemoteDesk&#160;: contrôle depuis la page</string>
+    <string name="control_about">Permet à la page web d’AdHoc RemoteDesk de contrôler ce téléphone pendant qu’il montre son écran&#160;: appuis et glissements, boutons Retour, Accueil et Applications récentes, et texte saisi dans le champ actif. Il ne fait rien tant qu’AdHoc RemoteDesk ne montre aucun écran.</string>
+
+    <string name="send_label">Vers l’ordinateur</string>
+
+    <string name="head_tagline">Montrer ce téléphone à un ordinateur</string>
+    <string name="ways_title">Comment vous joindre&#160;?</string>
+    <string name="way_wifi">Même Wi-Fi</string>
+    <string name="way_wifi_when">domicile ou bureau</string>
+    <string name="way_internet">Internet</string>
+    <string name="way_internet_when">une adresse publique</string>
+    <string name="way_relay">Relais</string>
+    <string name="way_direct">Direct</string>
+    <string name="way_direct_when">rien à configurer</string>
+
+    <string name="relay_title">Le relais, tel que son propriétaire l’a donné</string>
+    <string name="relay_password_hint">Son mot de passe ou sa clé&#160;: 16 caractères</string>
+    <string name="relay_missing">Le relais en une ligne, tel que son propriétaire l’a donné&#160;: %1$s</string>
+
+    <string name="browse_title">Fichiers dans la page</string>
+    <string name="browse_about">Un observateur qui contrôle ce téléphone voit ses dossiers, en prend des fichiers et y dépose des fichiers. Désactivé tant que vous ne l’activez pas.</string>
+    <string name="modify_title">Modifier les fichiers dans la page</string>
+    <string name="modify_about">Un observateur qui contrôle ce téléphone peut aussi renommer, déplacer et copier ses fichiers et dossiers. Il ne peut pas les supprimer&#160;: un téléphone n’a pas de corbeille où les mettre. Désactivé tant que vous ne l’activez pas.</string>
+
+    <string name="saving_title">Économie de batterie</string>
+    <string name="saving_about">L’image est plus petite et plus lente, et un écran immobile est envoyé rarement&#160;: l’image se met à bouger un peu plus tard. Auto&#160;: activée à %1$d&#160;%% ou moins, ou avec l’économiseur de batterie&#160;; désactivée pendant la charge.</string>
+    <string name="saving_off">Désactivé</string>
+    <string name="saving_auto">Auto</string>
+    <string name="saving_on">Activé</string>
+    <string name="saving_state_on">Économie de batterie&#160;: activée</string>
+    <string name="saving_state_off">Économie de batterie&#160;: désactivée</string>
+    <string name="saving_battery">la batterie est à %1$d&#160;%%</string>
+    <string name="saving_charging">en charge</string>
+    <string name="saving_power_save">l’économiseur de batterie est activé</string>
+    <string name="list_separator">", "</string>
+
+    <string name="show_screen">▶   Montrer cet écran</string>
+    <string name="new_token">🔑  Nouveau jeton&#160;: les codes donnés avant ne laissent plus entrer personne</string>
+    <string name="new_token_done">Nouveau jeton&#160;: les codes donnés avant ne laissent plus entrer personne. Le nouveau code arrive au prochain démarrage</string>
+    <string name="hint_denied">Android n’a pas autorisé l’affichage de l’écran&#160;: appuyez de nouveau et choisissez l’écran entier</string>
+
+    <string name="starting">Démarrage…</string>
+    <string name="shown_title">Cet écran est montré</string>
+    <string name="line_title">Envoyez ce code à qui doit se connecter</string>
+    <string name="copy">Copier</string>
+    <string name="share">Partager</string>
+    <string name="line_copied">Le code est dans le presse-papiers</string>
+    <string name="line_send">Envoyer le code</string>
+    <string name="answer_hint">Collez la réponse de la page&#160;: rd1o.…</string>
+    <string name="connect">Se connecter</string>
+    <string name="details_closed">Détails  ▾</string>
+    <string name="details_open">Détails  ▴</string>
+    <string name="stop">Arrêter</string>
+
+    <string name="setup_title">Terminer la configuration, une seule fois</string>
+    <string name="how_on_phone">Comment faire sur ce téléphone&#160;?</string>
+    <string name="allow">Autoriser</string>
+    <string name="turn_on">Activer</string>
+    <string name="control_title">Contrôle depuis la page</string>
+    <string name="control_how">Appuis, touches et boutons du téléphone.\nAccessibilité › tout en bas&#160;: Applications téléchargées › AdHoc RemoteDesk › activé</string>
+    <string name="control_grey">Bouton grisé&#160;? Paramètres › Applications › AdHoc RemoteDesk › ⋮ › Autoriser les paramètres restreints</string>
+    <string name="marks_title">Marques sur l’écran</string>
+    <string name="marks_about">Traits et cercles que l’observateur dessine pour montrer où appuyer</string>
+    <string name="files_title">Tous les fichiers du téléphone</string>
+    <string name="files_about">«&#160;Fichiers dans la page&#160;» en a besoin&#160;: Android montre à une appli les dossiers du stockage, mais aucun fichier des autres applis. Sans cela, la page ne voit que le dossier de cette appli, Download et Documents. Android demande sur son propre écran&#160;: AdHoc RemoteDesk › activé</string>
+
+    <string name="search_control">comment activer l’accessibilité pour une application téléchargée</string>
+    <string name="search_restricted">comment autoriser les paramètres restreints pour une application</string>
+    <string name="search_files">comment donner à une application l’accès à tous les fichiers</string>
+    <string name="search_overlay">comment autoriser une application à s’afficher par-dessus d’autres applications</string>
+
+    <string name="channel_name">Affichage de l’écran</string>
+    <string name="notify_title">AdHoc RemoteDesk montre cet écran</string>
+    <string name="notify_text">À qui a le code</string>
+    <string name="notify_send">Envoyer le presse-papiers</string>
+    <string name="ended_title">AdHoc RemoteDesk ne montre plus cet écran</string>
+    <string name="ended_text">Le téléphone s’est verrouillé ou l’affichage a été arrêté&#160;: ouvrez AdHoc RemoteDesk pour le montrer de nouveau</string>
+
+    <string name="send_start_first_text">Démarrez d’abord AdHoc RemoteDesk&#160;: l’ordinateur y prend le texte</string>
+    <string name="send_start_first_picture">Démarrez d’abord AdHoc RemoteDesk&#160;: l’ordinateur y prend l’image</string>
+    <string name="send_no_text">Aucun texte à envoyer</string>
+    <string name="send_no_picture">Aucune image à envoyer</string>
+    <string name="send_too_large">L’image dépasse 16&#160;Mo&#160;: envoyez-la comme fichier</string>
+    <string name="send_text_done">Envoyé à l’ordinateur&#160;: collez-le là-bas</string>
+    <string name="send_picture_done">L’image est partie vers l’ordinateur&#160;: collez-la là-bas</string>
+
+    <string name="storage_internal">Stockage interne</string>
+</resources>

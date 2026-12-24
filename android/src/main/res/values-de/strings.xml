@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deutsch. Begriffe wie auf der Seite (viewer/src/i18n/de.ts): Verbindungscode, Token, Relay, Betrachter, Remotecomputer. -->
+<resources>
+    <string name="control_label">AdHoc RemoteDesk: Steuerung über die Seite</string>
+    <string name="control_about">Lässt die Betrachterseite von AdHoc RemoteDesk dieses Smartphone steuern, solange es seinen Bildschirm zeigt: Tippen und Wischen, die Tasten Zurück, Home und Zuletzt verwendet sowie Text im Feld mit dem Fokus. Solange AdHoc RemoteDesk keinen Bildschirm zeigt, tut der Dienst nichts.</string>
+
+    <string name="send_label">An den Computer</string>
+
+    <string name="head_tagline">Dieses Smartphone auf einem Computer zeigen</string>
+    <string name="ways_title">Wie soll man Sie erreichen?</string>
+    <string name="way_wifi">Gleiches WLAN</string>
+    <string name="way_wifi_when">Zuhause oder Büro</string>
+    <string name="way_internet">Internet</string>
+    <string name="way_internet_when">öffentliche Adresse</string>
+    <string name="way_relay">Relay</string>
+    <string name="way_direct">Direkt</string>
+    <string name="way_direct_when">nichts einzurichten</string>
+
+    <string name="relay_title">Das Relay, wie sein Besitzer es angegeben hat</string>
+    <string name="relay_password_hint">Dessen Passwort oder Schlüssel: 16 Zeichen</string>
+    <string name="relay_missing">Das Relay in einer Zeile, wie sein Besitzer es angegeben hat: %1$s</string>
+
+    <string name="browse_title">Dateien auf der Seite</string>
+    <string name="browse_about">Ein Betrachter, der dieses Smartphone steuert, sieht seine Ordner, nimmt Dateien daraus mit und legt Dateien darin ab. Aus, solange Sie es nicht einschalten.</string>
+    <string name="modify_title">Dateien auf der Seite ändern</string>
+    <string name="modify_about">Ein Betrachter, der dieses Smartphone steuert, kann Dateien und Ordner auch umbenennen, verschieben und kopieren. Löschen kann er sie nicht: Ein Smartphone hat keinen Papierkorb dafür. Aus, solange Sie es nicht einschalten.</string>
+
+    <string name="saving_title">Akku sparen</string>
+    <string name="saving_about">Das Bild ist kleiner und langsamer, und ein stehender Bildschirm wird nur selten gesendet: Das Bild beginnt etwas später, sich zu bewegen. Auto: ein bei %1$d&#160;%% oder weniger oder im Energiesparmodus; aus beim Laden.</string>
+    <string name="saving_off">Aus</string>
+    <string name="saving_auto">Auto</string>
+    <string name="saving_on">Ein</string>
+    <string name="saving_state_on">Akku sparen: ein</string>
+    <string name="saving_state_off">Akku sparen: aus</string>
+    <string name="saving_battery">Akkustand %1$d&#160;%%</string>
+    <string name="saving_charging">wird geladen</string>
+    <string name="saving_power_save">Energiesparmodus ist an</string>
+    <string name="list_separator">", "</string>
+
+    <string name="show_screen">▶   Diesen Bildschirm zeigen</string>
+    <string name="new_token">🔑  Neues Token: Die bisher weitergegebenen Verbindungscodes lassen niemanden mehr ein</string>
+    <string name="new_token_done">Neues Token: Die bisher weitergegebenen Verbindungscodes lassen niemanden mehr ein. Der neue Code kommt beim nächsten Start</string>
+    <string name="hint_denied">Android hat die Anzeige des Bildschirms nicht erlaubt: Tippen Sie erneut und wählen Sie den ganzen Bildschirm</string>
+
+    <string name="starting">Wird gestartet…</string>
+    <string name="shown_title">Dieser Bildschirm wird gezeigt</string>
+    <string name="line_title">Diesen Verbindungscode an alle senden, die sich verbinden</string>
+    <string name="copy">Kopieren</string>
+    <string name="share">Teilen</string>
+    <string name="line_copied">Der Verbindungscode ist in der Zwischenablage</string>
+    <string name="line_send">Verbindungscode senden</string>
+    <string name="answer_hint">Antwort der Seite einfügen: rd1o.…</string>
+    <string name="connect">Verbinden</string>
+    <string name="details_closed">Details  ▾</string>
+    <string name="details_open">Details  ▴</string>
+    <string name="stop">Stopp</string>
+
+    <string name="setup_title">Einrichtung abschließen, einmalig</string>
+    <string name="how_on_phone">Wie geht das auf diesem Smartphone?</string>
+    <string name="allow">Zulassen</string>
+    <string name="turn_on">Einschalten</string>
+    <string name="control_title">Steuerung über die Seite</string>
+    <string name="control_how">Tippen, Tastatureingaben und die Schaltflächen des Smartphones.\nBedienungshilfen › ganz unten: Heruntergeladene Apps › AdHoc RemoteDesk › ein</string>
+    <string name="control_grey">Schalter ausgegraut? Einstellungen › Apps › AdHoc RemoteDesk › ⋮ › Eingeschränkte Einstellungen zulassen</string>
+    <string name="marks_title">Markierungen über dem Bildschirm</string>
+    <string name="marks_about">Linien und Ringe, die der Betrachter zeichnet, um zu zeigen, wo getippt werden soll</string>
+    <string name="files_title">Alle Dateien des Smartphones</string>
+    <string name="files_about">„Dateien auf der Seite“ braucht das: Android zeigt einer App die Ordner des Speichers, aber keine Dateien anderer Apps. Ohne diese Berechtigung sieht die Seite nur den Ordner dieser App sowie Download und Documents. Android fragt auf seinem eigenen Bildschirm: AdHoc RemoteDesk › ein</string>
+
+    <string name="search_control">Bedienungshilfen für eine heruntergeladene App einschalten</string>
+    <string name="search_restricted">eingeschränkte Einstellungen für eine App zulassen</string>
+    <string name="search_files">einer App Zugriff auf alle Dateien geben</string>
+    <string name="search_overlay">einer App erlauben, über anderen Apps zu erscheinen</string>
+
+    <string name="channel_name">Bildschirm wird gezeigt</string>
+    <string name="notify_title">AdHoc RemoteDesk zeigt diesen Bildschirm</string>
+    <string name="notify_text">Für alle, die den Verbindungscode haben</string>
+    <string name="notify_send">Zwischenablage senden</string>
+    <string name="ended_title">AdHoc RemoteDesk zeigt diesen Bildschirm nicht mehr</string>
+    <string name="ended_text">Das Smartphone wurde gesperrt oder das Zeigen wurde beendet: AdHoc RemoteDesk öffnen, um den Bildschirm wieder zu zeigen</string>
+
+    <string name="send_start_first_text">Starten Sie zuerst AdHoc RemoteDesk: Der Computer holt den Text dort ab</string>
+    <string name="send_start_first_picture">Starten Sie zuerst AdHoc RemoteDesk: Der Computer holt das Bild dort ab</string>
+    <string name="send_no_text">Kein Text zum Senden</string>
+    <string name="send_no_picture">Kein Bild zum Senden</string>
+    <string name="send_too_large">Das Bild ist größer als 16 MB: Senden Sie es als Datei</string>
+    <string name="send_text_done">An den Computer gesendet: Dort einfügen</string>
+    <string name="send_picture_done">Das Bild ging an den Computer: Dort einfügen</string>
+
+    <string name="storage_internal">Interner Speicher</string>
+</resources>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 繁體中文。用語與頁面（viewer/src/i18n/zh-TW.ts）一致：連線碼、權杖、中繼、檢視者、遠端電腦。 -->
+<resources>
+    <string name="control_label">AdHoc RemoteDesk：從頁面控制</string>
+    <string name="control_about">在顯示本手機螢幕期間，允許 AdHoc RemoteDesk 的檢視頁面控制本手機：點按和滑動，「返回」「主畫面」「最近使用的應用程式」按鈕，以及向目前的輸入欄位輸入文字。AdHoc RemoteDesk 未顯示螢幕時，它不會執行任何動作。</string>
+
+    <string name="send_label">傳送到電腦</string>
+
+    <string name="head_tagline">在電腦上顯示這支手機</string>
+    <string name="ways_title">對方要如何連線到您？</string>
+    <string name="way_wifi">同一 Wi-Fi</string>
+    <string name="way_wifi_when">家庭或辦公室</string>
+    <string name="way_internet">網際網路</string>
+    <string name="way_internet_when">公開位址</string>
+    <string name="way_relay">中繼</string>
+    <string name="way_direct">直接連線</string>
+    <string name="way_direct_when">無需任何設定</string>
+
+    <string name="relay_title">中繼（依其擁有者提供的原樣填寫）</string>
+    <string name="relay_password_hint">中繼的密碼或金鑰：16 個字元</string>
+    <string name="relay_missing">請把中繼寫成一行，依其擁有者提供的原樣：%1$s</string>
+
+    <string name="browse_title">頁面中的檔案</string>
+    <string name="browse_about">控制本手機的檢視者可以看到手機的資料夾，從中取走檔案，也可以把檔案放進去。預設為關閉，需要您手動開啟。</string>
+    <string name="modify_title">在頁面中變更檔案</string>
+    <string name="modify_about">控制本手機的檢視者還可以重新命名、移動和複製手機上的檔案和資料夾，但不能刪除：手機沒有資源回收筒可放。預設為關閉，需要您手動開啟。</string>
+
+    <string name="saving_title">省電</string>
+    <string name="saving_about">畫面更小、更慢，靜止的螢幕很少重新傳送，因此畫面會稍晚才開始動。自動：電量為 %1$d%% 或更低、或開啟省電模式時啟用；充電時關閉。</string>
+    <string name="saving_off">關閉</string>
+    <string name="saving_auto">自動</string>
+    <string name="saving_on">開啟</string>
+    <string name="saving_state_on">省電：已開啟</string>
+    <string name="saving_state_off">省電：已關閉</string>
+    <string name="saving_battery">電量為 %1$d%%</string>
+    <string name="saving_charging">充電中</string>
+    <string name="saving_power_save">系統省電模式已開啟</string>
+    <string name="list_separator">"，"</string>
+
+    <string name="show_screen">▶   顯示此螢幕</string>
+    <string name="new_token">🔑  新權杖：之前給出的連線碼將全部失效</string>
+    <string name="new_token_done">已產生新權杖：之前給出的連線碼將不再能連線。新的連線碼會在下次啟動時給出</string>
+    <string name="hint_denied">Android 未允許顯示螢幕：請再按一次，並選擇整個螢幕</string>
+
+    <string name="starting">正在啟動…</string>
+    <string name="shown_title">正在顯示此螢幕</string>
+    <string name="line_title">把這串連線碼傳給要連線的人</string>
+    <string name="copy">複製</string>
+    <string name="share">分享</string>
+    <string name="line_copied">連線碼已複製到剪貼簿</string>
+    <string name="line_send">傳送連線碼</string>
+    <string name="answer_hint">貼上頁面的回覆：rd1o.…</string>
+    <string name="connect">連線</string>
+    <string name="details_closed">詳細資料  ▾</string>
+    <string name="details_open">詳細資料  ▴</string>
+    <string name="stop">停止</string>
+
+    <string name="setup_title">完成設定（僅需一次）</string>
+    <string name="how_on_phone">在這支手機上怎麼做？</string>
+    <string name="allow">允許</string>
+    <string name="turn_on">開啟</string>
+    <string name="control_title">從頁面控制</string>
+    <string name="control_how">點按、按鍵和手機的按鈕。\n無障礙 › 最下方：已下載的應用程式 › AdHoc RemoteDesk › 開啟</string>
+    <string name="control_grey">開關是灰色的？設定 › 應用程式 › AdHoc RemoteDesk › ⋮ › 允許受限制的設定</string>
+    <string name="marks_title">螢幕上的標記</string>
+    <string name="marks_about">檢視者繪製的線條和圓圈，用來指示點按的位置</string>
+    <string name="files_title">手機的所有檔案</string>
+    <string name="files_about">「頁面中的檔案」需要此權限：Android 只向應用程式顯示儲存空間的資料夾，不顯示其他應用程式的檔案。沒有它，頁面只能看到本應用程式的資料夾、Download 和 Documents。Android 會在它自己的畫面中詢問：AdHoc RemoteDesk › 開啟</string>
+
+    <string name="search_control">如何為已下載的應用程式開啟無障礙功能</string>
+    <string name="search_restricted">如何允許應用程式使用受限制的設定</string>
+    <string name="search_files">如何授予應用程式所有檔案的存取權</string>
+    <string name="search_overlay">如何允許應用程式顯示在其他應用程式上層</string>
+
+    <string name="channel_name">顯示螢幕</string>
+    <string name="notify_title">AdHoc RemoteDesk 正在顯示此螢幕</string>
+    <string name="notify_text">供持有連線碼的人檢視</string>
+    <string name="notify_send">傳送剪貼簿</string>
+    <string name="ended_title">AdHoc RemoteDesk 已不再顯示此螢幕</string>
+    <string name="ended_text">手機已鎖定，或已停止顯示：請開啟 AdHoc RemoteDesk 重新顯示</string>
+
+    <string name="send_start_first_text">請先啟動 AdHoc RemoteDesk：電腦從它取得文字</string>
+    <string name="send_start_first_picture">請先啟動 AdHoc RemoteDesk：電腦從它取得圖片</string>
+    <string name="send_no_text">沒有可傳送的文字</string>
+    <string name="send_no_picture">沒有可傳送的圖片</string>
+    <string name="send_too_large">圖片超過 16 MB：請改為以檔案傳送</string>
+    <string name="send_text_done">已傳送到電腦：請在電腦上貼上</string>
+    <string name="send_picture_done">圖片已傳送到電腦：請在電腦上貼上</string>
+
+    <string name="storage_internal">內部儲存空間</string>
+</resources>

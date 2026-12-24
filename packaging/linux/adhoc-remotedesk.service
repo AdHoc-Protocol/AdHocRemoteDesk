@@ -1,0 +1,33 @@
+# AdHoc RemoteDesk as a service of the USER, in the graphical session of that user.
+#
+# Capture of the screen and the input need the session of the user: the X server, or the portals of Wayland and PipeWire.
+# A service of the system (root, before any login) has none of them, so no unit of the system is made. The unit starts with the
+# graphical session: on a computer where nobody sits, turn on the automatic login of the desktop.
+#
+# Turn it on:   systemctl --user enable --now adhoc-remotedesk
+# Turn it off:  systemctl --user disable --now adhoc-remotedesk
+# Look at it:   systemctl --user status adhoc-remotedesk      journalctl --user -u adhoc-remotedesk
+#
+# Options of the program (README, Program options) go in ~/.config/adhoc-remotedesk/options, one line:
+#   ADHOC_OPTIONS=--relay Tr7kQ2xZp4Lm9sWd>router.example.org:40000> --deny files
+# The token and the key are kept by the program beside itself, so the line stays the same from one start to the next.
+# The line to give out is in the journal. Desktops that do not pass DISPLAY or WAYLAND_DISPLAY to the user manager need, in their
+# startup: systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE XAUTHORITY
+
+[Unit]
+Description=AdHoc RemoteDesk: see and control this computer from a browser
+Documentation=https://github.com/AdHoc-Protocol/AdHocRemoteDesk#readme
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%E/adhoc-remotedesk/options
+ExecStart=/usr/bin/adhoc-remotedesk $ADHOC_OPTIONS
+Restart=on-failure
+RestartSec=5
+# the input goes to every window of the user: the program needs no more rights than the user has
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

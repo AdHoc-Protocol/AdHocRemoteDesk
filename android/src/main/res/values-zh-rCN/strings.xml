@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简体中文。术语与页面（viewer/src/i18n/zh-CN.ts）一致：连接码、令牌、中继、查看者、远程电脑。 -->
+<resources>
+    <string name="control_label">AdHoc RemoteDesk：从页面控制</string>
+    <string name="control_about">在显示本手机屏幕期间，允许 AdHoc RemoteDesk 的查看页面控制本手机：点按和滑动，“返回”“主屏幕”“最近使用的应用”按钮，以及向当前输入框输入文字。AdHoc RemoteDesk 未显示屏幕时，它不会执行任何操作。</string>
+
+    <string name="send_label">发送到电脑</string>
+
+    <string name="head_tagline">在电脑上显示这部手机</string>
+    <string name="ways_title">对方如何连接到您？</string>
+    <string name="way_wifi">同一 Wi-Fi</string>
+    <string name="way_wifi_when">家庭或办公室</string>
+    <string name="way_internet">互联网</string>
+    <string name="way_internet_when">公网地址</string>
+    <string name="way_relay">中继</string>
+    <string name="way_direct">直连</string>
+    <string name="way_direct_when">无需任何设置</string>
+
+    <string name="relay_title">中继（按其所有者提供的原样填写）</string>
+    <string name="relay_password_hint">中继的密码或密钥：16 个字符</string>
+    <string name="relay_missing">请把中继写成一行，按其所有者提供的原样：%1$s</string>
+
+    <string name="browse_title">页面中的文件</string>
+    <string name="browse_about">控制本手机的查看者可以看到手机的文件夹，从中取走文件，也可以把文件放进去。默认关闭，需要您手动开启。</string>
+    <string name="modify_title">在页面中更改文件</string>
+    <string name="modify_about">控制本手机的查看者还可以重命名、移动和复制手机上的文件和文件夹，但不能删除：手机没有回收站可放。默认关闭，需要您手动开启。</string>
+
+    <string name="saving_title">省电</string>
+    <string name="saving_about">画面更小、更慢，静止的屏幕很少重新发送，因此画面会稍晚才开始动。自动：电量为 %1$d%% 或更低、或开启省电模式时启用；充电时关闭。</string>
+    <string name="saving_off">关闭</string>
+    <string name="saving_auto">自动</string>
+    <string name="saving_on">开启</string>
+    <string name="saving_state_on">省电：已开启</string>
+    <string name="saving_state_off">省电：已关闭</string>
+    <string name="saving_battery">电量为 %1$d%%</string>
+    <string name="saving_charging">正在充电</string>
+    <string name="saving_power_save">系统省电模式已开启</string>
+    <string name="list_separator">"，"</string>
+
+    <string name="show_screen">▶   显示此屏幕</string>
+    <string name="new_token">🔑  新令牌：之前给出的连接码将全部失效</string>
+    <string name="new_token_done">已生成新令牌：之前给出的连接码将不再能连接。新的连接码会在下次启动时给出</string>
+    <string name="hint_denied">Android 未允许显示屏幕：请再按一次，并选择整个屏幕</string>
+
+    <string name="starting">正在启动…</string>
+    <string name="shown_title">正在显示此屏幕</string>
+    <string name="line_title">把这串连接码发给要连接的人</string>
+    <string name="copy">复制</string>
+    <string name="share">分享</string>
+    <string name="line_copied">连接码已复制到剪贴板</string>
+    <string name="line_send">发送连接码</string>
+    <string name="answer_hint">粘贴页面的回复：rd1o.…</string>
+    <string name="connect">连接</string>
+    <string name="details_closed">详情  ▾</string>
+    <string name="details_open">详情  ▴</string>
+    <string name="stop">停止</string>
+
+    <string name="setup_title">完成设置（仅需一次）</string>
+    <string name="how_on_phone">在这部手机上怎么做？</string>
+    <string name="allow">允许</string>
+    <string name="turn_on">开启</string>
+    <string name="control_title">从页面控制</string>
+    <string name="control_how">点按、按键和手机的按钮。\n无障碍 › 最下方：已下载的应用 › AdHoc RemoteDesk › 开启</string>
+    <string name="control_grey">开关是灰色的？设置 › 应用 › AdHoc RemoteDesk › ⋮ › 允许受限制的设置</string>
+    <string name="marks_title">屏幕上的标记</string>
+    <string name="marks_about">查看者绘制的线条和圆圈，用来指示点按的位置</string>
+    <string name="files_title">手机的所有文件</string>
+    <string name="files_about">“页面中的文件”需要此权限：Android 只向应用显示存储空间的文件夹，不显示其他应用的文件。没有它，页面只能看到本应用的文件夹、Download 和 Documents。Android 会在它自己的界面中询问：AdHoc RemoteDesk › 开启</string>
+
+    <string name="search_control">如何为已下载的应用开启无障碍功能</string>
+    <string name="search_restricted">如何允许应用使用受限制的设置</string>
+    <string name="search_files">如何授予应用所有文件的访问权限</string>
+    <string name="search_overlay">如何允许应用显示在其他应用的上层</string>
+
+    <string name="channel_name">显示屏幕</string>
+    <string name="notify_title">AdHoc RemoteDesk 正在显示此屏幕</string>
+    <string name="notify_text">供持有连接码的人查看</string>
+    <string name="notify_send">发送剪贴板</string>
+    <string name="ended_title">AdHoc RemoteDesk 已不再显示此屏幕</string>
+    <string name="ended_text">手机已锁定，或已停止显示：请打开 AdHoc RemoteDesk 重新显示</string>
+
+    <string name="send_start_first_text">请先启动 AdHoc RemoteDesk：电脑从它获取文字</string>
+    <string name="send_start_first_picture">请先启动 AdHoc RemoteDesk：电脑从它获取图片</string>
+    <string name="send_no_text">没有可发送的文字</string>
+    <string name="send_no_picture">没有可发送的图片</string>
+    <string name="send_too_large">图片超过 16 MB：请改为作为文件发送</string>
+    <string name="send_text_done">已发送到电脑：请在电脑上粘贴</string>
+    <string name="send_picture_done">图片已发送到电脑：请在电脑上粘贴</string>
+
+    <string name="storage_internal">内部存储空间</string>
+</resources>

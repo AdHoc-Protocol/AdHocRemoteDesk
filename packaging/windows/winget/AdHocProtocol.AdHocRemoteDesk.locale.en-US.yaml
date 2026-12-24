@@ -1,0 +1,19 @@
+# The text of the package for the users of winget.
+PackageIdentifier: AdHocProtocol.AdHocRemoteDesk
+PackageVersion: <VERSION>
+PackageLocale: en-US
+Publisher: AdHoc Protocol
+PublisherUrl: https://github.com/AdHoc-Protocol
+PublisherSupportUrl: https://github.com/AdHoc-Protocol/AdHocRemoteDesk/issues
+PackageName: AdHoc RemoteDesk
+PackageUrl: https://github.com/AdHoc-Protocol/AdHocRemoteDesk
+License: PolyForm Shield 1.0.0
+LicenseUrl: https://github.com/AdHoc-Protocol/AdHocRemoteDesk/blob/main/LICENSE
+ShortDescription: See and control this computer from a browser, encrypted end to end.
+Description: The program of the remote computer. Another device opens its page, AdHocRemoteDesk.html, in a browser and connects with a line that the program shows.
+Tags:
+  - remote-desktop
+  - remote-control
+  - screen-sharing
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,24 @@
+# The installer file. The URL names the file of one release (the tag v<VERSION>), not releases/latest: winget keeps the hash of the
+# file, so the same version built again must give a new manifest. Hash: Get-FileHash <file> -Algorithm SHA256
+PackageIdentifier: AdHocProtocol.AdHocRemoteDesk
+PackageVersion: <VERSION>
+InstallerType: inno
+Scope: machine
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+UpgradeBehavior: install
+ProductCode: '{6F0D3C1A-52B7-4E19-9A64-AD40C0DE5E01}_is1'
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/AdHoc-Protocol/AdHocRemoteDesk/releases/download/v<VERSION>/adhoc-remotedesk-windows-x64-setup.exe
+    InstallerSha256: <SHA256 OF THE X64 INSTALLER>
+  - Architecture: x86
+    InstallerUrl: https://github.com/AdHoc-Protocol/AdHocRemoteDesk/releases/download/v<VERSION>/adhoc-remotedesk-windows-x86-setup.exe
+    InstallerSha256: <SHA256 OF THE X86 INSTALLER>
+  - Architecture: arm64
+    InstallerUrl: https://github.com/AdHoc-Protocol/AdHocRemoteDesk/releases/download/v<VERSION>/adhoc-remotedesk-windows-arm64-setup.exe
+    InstallerSha256: <SHA256 OF THE ARM64 INSTALLER>
+ManifestType: installer
+ManifestVersion: 1.6.0

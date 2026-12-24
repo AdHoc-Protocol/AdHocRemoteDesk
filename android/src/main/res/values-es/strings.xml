@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Español. Términos de la página (viewer/src/i18n/es.ts): cadena, token, retransmisor, visor, equipo remoto. -->
+<resources>
+    <string name="control_label">AdHoc RemoteDesk: control desde la página</string>
+    <string name="control_about">Permite que la página de visor de AdHoc RemoteDesk controle este teléfono mientras muestra su pantalla: toques y deslizamientos, los botones Atrás, Inicio y Apps recientes, y el texto escrito en el campo con el foco. No hace nada mientras AdHoc RemoteDesk no muestre ninguna pantalla.</string>
+
+    <string name="send_label">Al equipo</string>
+
+    <string name="head_tagline">Mostrar este teléfono a un equipo</string>
+    <string name="ways_title">¿Cómo se conectarán con usted?</string>
+    <string name="way_wifi">Misma Wi-Fi</string>
+    <string name="way_wifi_when">hogar u oficina</string>
+    <string name="way_internet">Internet</string>
+    <string name="way_internet_when">una dirección pública</string>
+    <string name="way_relay">Retransmisor</string>
+    <string name="way_direct">Directa</string>
+    <string name="way_direct_when">sin configurar nada</string>
+
+    <string name="relay_title">El retransmisor, como lo dio su propietario</string>
+    <string name="relay_password_hint">Su contraseña o clave: 16 caracteres</string>
+    <string name="relay_missing">El retransmisor en una línea, como lo dio su propietario: %1$s</string>
+
+    <string name="browse_title">Archivos en la página</string>
+    <string name="browse_about">Un visor que controla este teléfono ve sus carpetas, toma archivos de él y coloca archivos en ellas. Desactivado mientras no lo active.</string>
+    <string name="modify_title">Cambiar archivos en la página</string>
+    <string name="modify_about">Un visor que controla este teléfono también puede cambiar el nombre, mover y copiar sus archivos y carpetas. No puede eliminarlos: un teléfono no tiene papelera a la que enviarlos. Desactivado mientras no lo active.</string>
+
+    <string name="saving_title">Ahorro de batería</string>
+    <string name="saving_about">La imagen es más pequeña y lenta, y una pantalla quieta se envía rara vez: la imagen tarda un poco más en moverse. Auto: se activa con %1$d&#160;%% o menos, o con el Ahorro de batería del sistema; se desactiva al cargar.</string>
+    <string name="saving_off">Desactivado</string>
+    <string name="saving_auto">Auto</string>
+    <string name="saving_on">Activado</string>
+    <string name="saving_state_on">Ahorro de batería: activado</string>
+    <string name="saving_state_off">Ahorro de batería: desactivado</string>
+    <string name="saving_battery">la batería está al %1$d&#160;%%</string>
+    <string name="saving_charging">cargando</string>
+    <string name="saving_power_save">el Ahorro de batería del sistema está activado</string>
+    <string name="list_separator">", "</string>
+
+    <string name="show_screen">▶   Mostrar esta pantalla</string>
+    <string name="new_token">🔑  Token nuevo: las cadenas dadas antes ya no dejan entrar a nadie</string>
+    <string name="new_token_done">Token nuevo: las cadenas dadas antes ya no dejan entrar a nadie. La cadena nueva llega en el próximo inicio</string>
+    <string name="hint_denied">Android no permitió mostrar la pantalla: pulse de nuevo y elija la pantalla completa</string>
+
+    <string name="starting">Iniciando…</string>
+    <string name="shown_title">Se muestra esta pantalla</string>
+    <string name="line_title">Envíe esta cadena a quien se conecte</string>
+    <string name="copy">Copiar</string>
+    <string name="share">Compartir</string>
+    <string name="line_copied">La cadena está en el portapapeles</string>
+    <string name="line_send">Enviar la cadena</string>
+    <string name="answer_hint">Pegue la respuesta de la página: rd1o.…</string>
+    <string name="connect">Conectar</string>
+    <string name="details_closed">Detalles  ▾</string>
+    <string name="details_open">Detalles  ▴</string>
+    <string name="stop">Detener</string>
+
+    <string name="setup_title">Terminar la configuración, una sola vez</string>
+    <string name="how_on_phone">¿Cómo se hace en este teléfono?</string>
+    <string name="allow">Permitir</string>
+    <string name="turn_on">Activar</string>
+    <string name="control_title">Control desde la página</string>
+    <string name="control_how">Toques, teclas y los botones del teléfono.\nAccesibilidad › al final: Apps descargadas › AdHoc RemoteDesk › activado</string>
+    <string name="control_grey">¿Interruptor en gris? Ajustes › Aplicaciones › AdHoc RemoteDesk › ⋮ › Permitir ajustes restringidos</string>
+    <string name="marks_title">Marcas sobre la pantalla</string>
+    <string name="marks_about">Líneas y círculos que el visor dibuja para mostrar dónde tocar</string>
+    <string name="files_title">Todos los archivos del teléfono</string>
+    <string name="files_about">«Archivos en la página» lo necesita: Android muestra a una app las carpetas del almacenamiento y ningún archivo de otras apps. Sin ello, la página solo ve la carpeta de esta app, Download y Documents. Android pregunta en su propia pantalla: AdHoc RemoteDesk › activado</string>
+
+    <string name="search_control">cómo activar la accesibilidad para una app descargada</string>
+    <string name="search_restricted">cómo permitir ajustes restringidos para una app</string>
+    <string name="search_files">cómo dar a una app acceso a todos los archivos</string>
+    <string name="search_overlay">cómo permitir que una app se muestre sobre otras apps</string>
+
+    <string name="channel_name">Mostrando la pantalla</string>
+    <string name="notify_title">AdHoc RemoteDesk muestra esta pantalla</string>
+    <string name="notify_text">A quien tenga la cadena</string>
+    <string name="notify_send">Enviar el portapapeles</string>
+    <string name="ended_title">AdHoc RemoteDesk ya no muestra esta pantalla</string>
+    <string name="ended_text">El teléfono se bloqueó o se detuvo la muestra: abra AdHoc RemoteDesk para mostrarla de nuevo</string>
+
+    <string name="send_start_first_text">Inicie primero AdHoc RemoteDesk: el equipo toma de allí el texto</string>
+    <string name="send_start_first_picture">Inicie primero AdHoc RemoteDesk: el equipo toma de allí la imagen</string>
+    <string name="send_no_text">No hay texto que enviar</string>
+    <string name="send_no_picture">No hay imagen que enviar</string>
+    <string name="send_too_large">La imagen supera los 16 MB: envíela como archivo</string>
+    <string name="send_text_done">Enviado al equipo: péguelo allí</string>
+    <string name="send_picture_done">La imagen fue al equipo: péguela allí</string>
+
+    <string name="storage_internal">Almacenamiento interno</string>
+</resources>

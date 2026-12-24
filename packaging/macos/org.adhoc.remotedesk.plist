@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  AdHoc RemoteDesk as a LaunchAgent: it starts when the user logs in, and runs in the session of that user, because the capture of
+  the screen and the input need it. A daemon of the system has no screen to capture. install.sh puts it in ~/Library/LaunchAgents
+  and fills in the paths of the program, its folder and its log, and the options of the program.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.adhoc.remotedesk</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PROGRAM__</string>
+        <!-- __OPTIONS__ -->
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__FOLDER__</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- started again after a crash, not after a normal exit -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>__LOG__</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG__</string>
+</dict>
+</plist>

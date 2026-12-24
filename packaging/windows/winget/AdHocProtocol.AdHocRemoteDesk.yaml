@@ -1,0 +1,8 @@
+# Template of the winget manifest (version 1.6): the version file. Copy the three files of this folder into
+# manifests/a/AdHocProtocol/AdHocRemoteDesk/<version>/ of a fork of microsoft/winget-pkgs, fill in the placeholders, and check them:
+#   winget validate --manifest <folder>
+PackageIdentifier: AdHocProtocol.AdHocRemoteDesk
+PackageVersion: <VERSION>
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.6.0

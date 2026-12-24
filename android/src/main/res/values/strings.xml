@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words of the app, English: the source of the ten languages ( values-zh-rCN, -zh-rTW, -ja, -ko, -de, -fr, -es, -pt, -it ).
+     Proper names stay as they are: AdHoc RemoteDesk, AdHoc Relay, Wi-Fi. A count or a name goes in by its place ( %1$s, %1$d ): a
+     language puts it where its grammar needs it. What the host library says of itself ( the news, the log under Details ) is its own
+     English text and is not here. -->
+<resources>
+    <string name="app_name" translatable="false">AdHoc RemoteDesk</string>
+
+    <!-- the settings of accessibility, the service of the control: what they say of it -->
+    <string name="control_label">AdHoc RemoteDesk: control from the page</string>
+    <string name="control_about">Lets the viewer page of AdHoc RemoteDesk control this phone while it shows its screen: taps and swipes, the buttons Back, Home and Recent apps, and text typed into the field in focus. It does nothing while AdHoc RemoteDesk shows no screen.</string>
+
+    <!-- the menu of a selection and the share sheet of Android: text or a picture to the computer -->
+    <string name="send_label">To the computer</string>
+
+    <!-- the head of the screen -->
+    <string name="head_tagline">Show this phone to a computer</string>
+    <string name="ways_title">How will they reach you?</string>
+    <string name="way_wifi">Same Wi-Fi</string>
+    <string name="way_wifi_when">home or office</string>
+    <string name="way_internet">Internet</string>
+    <string name="way_internet_when">a public address</string>
+    <string name="way_relay">Relay</string>
+    <string name="way_relay_when" translatable="false">AdHoc Relay</string>
+    <string name="way_direct">Direct</string>
+    <string name="way_direct_when">nothing to set up</string>
+
+    <!-- the relay: the fields, the hint -->
+    <string name="relay_title">The relay, as its owner gave it</string>
+    <string name="relay_example" translatable="false">Tr7kQ2xZp4Lm9sWd👉router.example.org:40000👉</string>
+    <string name="relay_password_hint">Its password or key: 16 characters</string>
+    <string name="relay_missing">The relay in one line, as its owner gave it: %1$s</string>
+
+    <!-- the two switches of the files -->
+    <string name="browse_title">Files in the page</string>
+    <string name="browse_about">A viewer that controls this phone sees its folders, takes files from it and puts files in them. Off unless you turn it on.</string>
+    <string name="modify_title">Change files in the page</string>
+    <string name="modify_about">A viewer that controls this phone can also rename, move and copy its files and folders. It cannot delete them: a phone has no trash to take them to. Off unless you turn it on.</string>
+
+    <!-- battery saving ( %1$d - the battery level, in percent ) -->
+    <string name="saving_title">Battery saving</string>
+    <string name="saving_about">The picture is smaller and slower, and a screen that stands still is sent seldom: the picture starts to move a little later. Auto: on at %1$d%% or less, or in Battery Saver; off while charging.</string>
+    <string name="saving_off">Off</string>
+    <string name="saving_auto">Auto</string>
+    <string name="saving_on">On</string>
+    <!-- the state line of the screen shown: a state, then what it depends on, one after another with this separator -->
+    <string name="saving_state_on">Battery saving: on</string>
+    <string name="saving_state_off">Battery saving: off</string>
+    <string name="saving_battery">the battery is %1$d%%</string>
+    <string name="saving_charging">charging</string>
+    <string name="saving_power_save">Battery Saver is on</string>
+    <string name="list_separator">", "</string>
+
+    <!-- the buttons and the texts of the start -->
+    <string name="show_screen">▶   Show this screen</string>
+    <string name="new_token">🔑  New token: the lines given before let nobody in</string>
+    <string name="new_token_done">A new token: the lines given before let nobody in. The new line comes at the next start</string>
+    <string name="hint_denied">Android did not let the screen be shown: press it again, and pick the entire screen</string>
+
+    <!-- while the screen is shown -->
+    <string name="starting">Starting…</string>
+    <string name="shown_title">This screen is shown</string>
+    <string name="line_title">Send this line to whoever connects</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="line_copied">The line is in the clipboard</string>
+    <string name="line_send">Send the line</string>
+    <string name="answer_hint">Paste the answer of the page: rd1o.…</string>
+    <string name="connect">Connect</string>
+    <string name="details_closed">Details  ▾</string>
+    <string name="details_open">Details  ▴</string>
+    <string name="stop">Stop</string>
+
+    <!-- what is not allowed yet -->
+    <string name="setup_title">Finish the setup, once</string>
+    <string name="how_on_phone">How on this phone?</string>
+    <string name="allow">Allow</string>
+    <string name="turn_on">Turn on</string>
+    <string name="control_title">Control from the page</string>
+    <string name="control_how">Taps, keys and the buttons of the phone.\nAccessibility › at the end: Downloaded apps › AdHoc RemoteDesk › on</string>
+    <string name="control_grey">Switch grey? Settings › Apps › AdHoc RemoteDesk › ⋮ › Allow restricted settings</string>
+    <string name="marks_title">Marks over the screen</string>
+    <string name="marks_about">Lines and rings the viewer draws to show where to tap</string>
+    <string name="files_title">All files of the phone</string>
+    <string name="files_about">Files in the page needs it: Android shows an app the folders of the storage and no file of the other apps. Without it the page sees this app\'s folder, Download and Documents only. Android asks on its own screen: AdHoc RemoteDesk › on</string>
+
+    <!-- the web search of "How on this phone?": the words after the maker and the Android of the phone -->
+    <string name="search_control">how to turn on accessibility for a downloaded app</string>
+    <string name="search_restricted">how to allow restricted settings for an app</string>
+    <string name="search_files">how to give an app all files access</string>
+    <string name="search_overlay">how to allow an app to display over other apps</string>
+
+    <!-- the notifications -->
+    <string name="channel_name">Showing the screen</string>
+    <string name="notify_title">AdHoc RemoteDesk shows this screen</string>
+    <string name="notify_text">To whoever has the line</string>
+    <string name="notify_send">Send the clipboard</string>
+    <string name="ended_title">AdHoc RemoteDesk no longer shows this screen</string>
+    <string name="ended_text">The phone locked, or showing was stopped: open AdHoc RemoteDesk to show it again</string>
+
+    <!-- sending text and pictures to the computer -->
+    <string name="send_start_first_text">Start AdHoc RemoteDesk first: the computer takes the text from it</string>
+    <string name="send_start_first_picture">Start AdHoc RemoteDesk first: the computer takes the picture from it</string>
+    <string name="send_no_text">No text to send</string>
+    <string name="send_no_picture">No picture to send</string>
+    <string name="send_too_large">The picture is larger than 16 MB: send it as a file</string>
+    <string name="send_text_done">Sent to the computer: paste it there</string>
+    <string name="send_picture_done">The picture went to the computer: paste it there</string>
+
+    <!-- the name the file panel of the page gives the storage of a phone older than Android 11 -->
+    <string name="storage_internal">Internal storage</string>
+</resources>

@@ -1,0 +1,387 @@
+# Builds the program of the machine for Windows, Linux and macOS, its app for Android, and the viewer page. Each build is an artifact of the run; a
+# push to main publishes them as the release of its version.
+
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# The jobs read the repository and nothing more; the job release asks for the right to write, and only it.
+permissions:
+  contents: read
+
+# One run at a time for a branch. A new push to a branch or a pull request stops the run that is still going; a push to main does not:
+# the run of main may be at its release, and a release that stops half way leaves the tag and the files of two builds. The new run waits
+# for it, and only the newest of the waiting ones runs. So two pushes to main never write the tag and the release together.
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  host:
+    name: host ( ${{ matrix.name }} )
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            program: adhoc-remotedesk.exe
+            library: libadhoc-crypto-0.1.dll
+            crypto: adhoc-crypto-win-x64.dll
+          # Windows of 32 bits: Windows 10 on old computers
+          - name: windows-x86
+            os: windows-latest
+            target: i686-pc-windows-msvc
+            program: adhoc-remotedesk.exe
+            library: libadhoc-crypto-0.1.dll
+            crypto: adhoc-crypto-win-x86.dll
+          # Windows on ARM: Surface, the laptops on Snapdragon - built on a runner of its own kind
+          - name: windows-arm64
+            os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            program: adhoc-remotedesk.exe
+            library: libadhoc-crypto-0.1.dll
+            crypto: adhoc-crypto-win-arm64.dll
+          - name: linux-x64
+            os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            program: adhoc-remotedesk
+            library: libadhoc-crypto-0.1.so
+            crypto: adhoc-crypto-linux-x64.so
+          # macOS: each on a runner of its own kind - Apple silicon and Intel
+          - name: macos-arm64
+            os: macos-latest
+            target: aarch64-apple-darwin
+            program: adhoc-remotedesk
+            library: libadhoc-crypto-0.1.dylib
+            crypto: adhoc-crypto-osx-arm64.dylib
+          - name: macos-x64
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            program: adhoc-remotedesk
+            library: libadhoc-crypto-0.1.dylib
+            crypto: adhoc-crypto-osx-x64.dylib
+    defaults:
+      run:
+        working-directory: host
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: host
+          key: ${{ matrix.target }}
+
+      # PipeWire ( Wayland ), PulseAudio, and clang for the bindings of PipeWire; openh264 is built from its sources by the C++ compiler
+      - name: libraries of Linux
+        if: runner.os == 'Linux'
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config clang libclang-dev libpipewire-0.3-dev libspa-0.2-dev libpulse-dev nasm
+
+      # the assembly of the encryption of WebRTC ( aws-lc ) on Windows
+      - name: NASM
+        if: runner.os == 'Windows'
+        uses: ilammy/setup-nasm@v1
+
+      # The tests of the program, run on Apple silicon and on Intel: real machines of their kind, so these are the only places where the
+      # macOS code runs before a release. The encoders of VideoToolbox are driven with synthetic frames and need no screen. But a runner
+      # has no desktop session, and a test of another kind ( the clipboard, the trash, the windows ) may need one. So this step shows its
+      # result and never stops the release: continue-on-error keeps the job green when a test fails, and the time limit keeps a test that
+      # waits for a permission from holding the release back.
+      - name: test of the program
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: cargo test --release --locked --lib --target ${{ matrix.target }} -- --nocapture
+
+      - name: build
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: collect
+        shell: bash
+        run: |
+          mkdir -p ../out
+          cp target/${{ matrix.target }}/release/${{ matrix.program }} ../out/
+          # without the library of encryption the program connects to nobody: no release goes out without it
+          if ! cp target/${{ matrix.target }}/release/${{ matrix.library }} ../out/; then
+            echo "::error::the native library of encryption did not come beside the program; found:"
+            find target -name '${{ matrix.library }}' || true
+            exit 1
+          fi
+          # and it is the file that this repository trusts ( host/adhoc-crypto.lock ), not another one
+          sh ../packaging/adhoc-crypto.sh verify ${{ matrix.crypto }} ../out/${{ matrix.library }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: adhoc-remotedesk-${{ matrix.name }}
+          path: out/
+
+  # The installer of Windows ( Inno Setup, on the runner: packaging/windows ) and the package of Debian and Ubuntu ( packaging/linux ), made of
+  # the builds of the job host. Their artifacts are named installer-* and deb-*, not adhoc-remotedesk-*: the release packs those apart.
+  installer:
+    name: installer ( ${{ matrix.arch }} )
+    needs: host
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86, arm64]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: adhoc-remotedesk-windows-${{ matrix.arch }}
+          path: out
+
+      # The compiler of the installer makes an installer of each of the three kinds on this runner: it is a program of its own, and the
+      # kind of the installer is a setting of the script. The script needs Inno Setup 6.3 or later ( x64compatible ).
+      - name: compile
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path host/Cargo.toml -Pattern '^version = "(.*)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          $find = { Get-ChildItem "${env:ProgramFiles(x86)}", $env:ProgramFiles -Filter 'Inno Setup *' -Directory -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName 'ISCC.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1 }
+          $iscc = & $find
+          if ($iscc) {
+            $v = (Get-Item $iscc).VersionInfo
+            if ($v.FileMajorPart -lt 6 -or ($v.FileMajorPart -eq 6 -and $v.FileMinorPart -lt 3)) { Write-Host "Inno Setup on the runner is older than 6.3 ( $($v.FileVersion) ): $iscc"; $iscc = $null }
+          }
+          if (-not $iscc) { choco upgrade innosetup -y --no-progress; $iscc = & $find }
+          if (-not $iscc) { throw 'Inno Setup 6.3 or later is not on this runner' }
+          # Signing, when the repository has a certificate: add /DSign and "/Ssigntool=signtool.exe sign /fd sha256 /tr <timestamp server> /td sha256 /f <the file of the certificate, made from a secret> /p <its password, from a secret> $f" here
+          & $iscc "/DArch=${{ matrix.arch }}" "/DAppVersion=$version" "/DSourceDir=$PWD\out" "/DOutputDir=$PWD\installer" packaging\windows\adhoc-remotedesk.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $setup = "installer\adhoc-remotedesk-windows-${{ matrix.arch }}-setup.exe"
+          if (-not (Test-Path $setup)) { throw "the installer is not here: $setup" }
+          Get-ChildItem installer
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-windows-${{ matrix.arch }}
+          path: installer/*.exe
+
+  deb:
+    name: deb ( linux-x64 )
+    needs: host
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: adhoc-remotedesk-linux-x64
+          path: out
+
+      # dpkg-shlibdeps reads the libraries the program links to: they must be on the runner
+      - name: package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dpkg-dev libpipewire-0.3-0t64 libpulse0
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' host/Cargo.toml | head -1)
+          chmod +x out/adhoc-remotedesk
+          sh packaging/linux/build-deb.sh out/adhoc-remotedesk out/libadhoc-crypto-0.1.so "$version" deb
+          dpkg-deb --info deb/*.deb
+          dpkg-deb --contents deb/*.deb
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deb-linux-x64
+          path: deb/*.deb
+
+  # The app of a phone: the host as its library for the ABIs of phones and of the emulator ( cargo-ndk ), libadhoc-crypto of the release
+  # that host/adhoc-crypto.lock trusts beside it, and the APK around them
+  android:
+    name: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: host
+          key: android
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: current
+
+      # the library of the host, and the one of encryption it opens, for each ABI: under the names the app loads them by
+      - name: libraries
+        working-directory: host
+        run: |
+          set -e
+          for pair in arm64-v8a:aarch64-linux-android:arm64 armeabi-v7a:armv7-linux-androideabi:arm x86_64:x86_64-linux-android:x64; do
+            IFS=: read -r abi target arch <<< "$pair"
+            cargo ndk -t "$abi" --platform 29 rustc --lib --release --locked --crate-type cdylib
+            mkdir -p "../android/src/main/jniLibs/$abi"
+            cp "target/$target/release/libadhoc_remotedesk.so" "../android/src/main/jniLibs/$abi/"
+            # the file of the release that host/adhoc-crypto.lock trusts: a file with another SHA-256 stops the build
+            sh ../packaging/adhoc-crypto.sh fetch "adhoc-crypto-android-$arch.so" "../android/src/main/jniLibs/$abi/libadhoc-crypto-0.1.so"
+          done
+          ls -lR ../android/src/main/jniLibs
+
+      # the key of the releases, from the secrets of the repository: every APK of the releases installs over the one before
+      - name: build
+        working-directory: android
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          else
+            echo "::warning::no key of the releases in the secrets: the APK is signed by a key of debugging"
+          fi
+          gradle --no-daemon assembleRelease
+          mkdir -p ../out
+          cp build/outputs/apk/release/*.apk ../out/AdHocRemoteDesk.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: out/
+
+  viewer:
+    name: viewer
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: viewer
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: build
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: viewer
+          path: |
+            viewer/AdHocRemoteDesk.html
+            viewer/viewer.html
+            viewer/viewer.js
+
+  # A push to main that every build passed is published as the release of the version in host/Cargo.toml: v1.0.0. The files of
+  # the release are the builds, packed, under names that stay: a link to releases/latest/download/<name> always gives the newest.
+  # The same version built again replaces the files of its release, and its tag moves to the commit they were built from.
+  release:
+    name: release
+    needs: [host, android, viewer, installer, deb]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+
+      # The program of Windows in a zip; of Linux and macOS in a tar.gz, which keeps it executable ( an artifact loses that ). Beside the
+      # program of each: the license of the program, the notices and the licenses of what it contains. Beside the program of Linux and of macOS: the script that puts
+      # it in place ( ./install.sh ) with the files it installs. The installers and the package of Debian as they are; the page as it
+      # is: AdHocRemoteDesk.html, one file, opened where it is downloaded.
+      - name: pack
+        run: |
+          echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' host/Cargo.toml | head -1)" >> "$GITHUB_ENV"
+          mkdir release
+          for d in dist/adhoc-remotedesk-*; do
+            name=$(basename "$d")
+            cp LICENSE THIRD_PARTY_NOTICES.md "$d/"
+            mkdir "$d/third-party"
+            cp -R third-party/. "$d/third-party/"
+            cp keymap/LICENSE "$d/third-party/chromium-keymap-LICENSE"
+            case "$name" in
+              *windows*) (cd "$d" && zip -q -r "../../release/$name.zip" .) ;;
+              *)
+                chmod +x "$d/adhoc-remotedesk"
+                case "$name" in
+                  *linux*) cp packaging/linux/install.sh packaging/linux/adhoc-remotedesk.sh packaging/linux/adhoc-remotedesk.service "$d/" ;;
+                  *macos*) cp packaging/macos/install.sh packaging/macos/org.adhoc.remotedesk.plist "$d/" ;;
+                esac
+                chmod +x "$d"/*.sh
+                tar -czf "release/$name.tar.gz" -C "$d" . ;;
+            esac
+          done
+          cp dist/installer-windows-*/*.exe release/
+          cp dist/deb-linux-x64/*.deb release/adhoc-remotedesk-linux-x64.deb
+          cp dist/viewer/AdHocRemoteDesk.html release/
+          cp dist/android/AdHocRemoteDesk.apk release/
+          cp LICENSE THIRD_PARTY_NOTICES.md release/
+          # the hashes of the files, for whoever checks a download, and for the manifest of winget
+          (cd release && sha256sum -- * > SHA256SUMS.txt)
+          ls -l release
+
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$VERSION"
+          notes="Built from ${GITHUB_SHA::7}.
+
+          | File | For |
+          |:--|:--|
+          | \`adhoc-remotedesk-windows-x64.zip\` | the remote computer with Windows |
+          | \`adhoc-remotedesk-windows-x86.zip\` | the remote computer with Windows of 32 bits |
+          | \`adhoc-remotedesk-windows-arm64.zip\` | the remote computer with Windows on ARM |
+          | \`adhoc-remotedesk-windows-x64-setup.exe\`, \`-x86-\`, \`-arm64-\` | the same programs of Windows as an installer: Start menu, the rule of the firewall, the service |
+          | \`adhoc-remotedesk-linux-x64.tar.gz\` | the remote computer with Linux: with \`install.sh\` |
+          | \`adhoc-remotedesk-linux-x64.deb\` | the remote computer with Debian or Ubuntu: the same program as a package, with its unit of systemd |
+          | \`adhoc-remotedesk-macos-arm64.tar.gz\` | the remote computer with macOS on Apple silicon: with \`install.sh\` |
+          | \`adhoc-remotedesk-macos-x64.tar.gz\` | the remote computer with macOS on Intel: with \`install.sh\` |
+          | \`AdHocRemoteDesk.apk\` | the remote phone or tablet with Android 10 or later: it shows its screen |
+          | \`AdHocRemoteDesk.html\` | your device: the page, one file - open it in Chrome or Edge |
+          | \`LICENSE\` | the license of AdHoc RemoteDesk: PolyForm Shield 1.0.0 ( the archives hold it too ) |
+          | \`THIRD_PARTY_NOTICES.md\` | the third-party software in these files, and its licenses ( the archives hold them too ) |
+          | \`SHA256SUMS.txt\` | the SHA-256 of each file |
+
+          Unpack the program with the library of encryption beside it: it needs it. How to start: [Quick start](https://github.com/${GITHUB_REPOSITORY}#quick-start).
+
+          macOS: download with Terminal, not a browser, and it opens without \"adhoc-remotedesk\" Not Opened. Apple silicon:
+
+          \`\`\`bash
+          mkdir -p ~/adhoc-remotedesk && cd ~/adhoc-remotedesk && curl -L https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/adhoc-remotedesk-macos-arm64.tar.gz | tar -xz && ./adhoc-remotedesk
+          \`\`\`
+
+          Intel: \`adhoc-remotedesk-macos-x64.tar.gz\` in place of \`adhoc-remotedesk-macos-arm64.tar.gz\`. Already downloaded with a browser: [macOS: Not Opened](https://github.com/${GITHUB_REPOSITORY}#macos-not-opened)."
+          git tag -f "$tag"
+          git push -f origin "refs/tags/$tag"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release edit "$tag" --title "AdHoc RemoteDesk $VERSION" --notes "$notes" --latest
+            gh release upload "$tag" release/* --clobber
+          else
+            gh release create "$tag" release/* --title "AdHoc RemoteDesk $VERSION" --notes "$notes" --latest
+          fi

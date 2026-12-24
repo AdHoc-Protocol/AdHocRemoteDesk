@@ -1,0 +1,29 @@
+# The native library of encryption that the program and the app of Android load: the one release of adhoc-crypto that is trusted, by
+# the SHA-256 of each file. Read by host/build.rs, by packaging/adhoc-crypto.sh and by .github/workflows/build.yml.
+#
+# The release is https://github.com/AdHoc-Protocol/adhoc-crypto/releases/tag/native, built from the commit
+# bd3bbe6117b380c8e9b82dac7d7ed1a983319201 of 2026-12-25. Its tag is one that moves: the owner of adhoc-crypto builds it again to
+# publish a new library. So the tag does not pin the file, the hash does: a file that is not the one listed below fails the build.
+#
+# To trust a newer release: look at the commit and the files of the release, then replace the hashes below with its SHA256SUMS.txt
+# ( the lines of the files in this list, the same two-space format ) and the commit above, and test the build on each system.
+#
+# base: where the files are fetched from; then one line for each file: its SHA-256, two spaces, its name.
+base https://github.com/AdHoc-Protocol/adhoc-crypto/releases/download/native
+538de06b2a8e853283565a811ff9e0f907ff32f7ff03c0fc4ea1e47c8aca4858  adhoc-crypto-android-arm.so
+08c80db07eee8363271990ae3f0302ae4bedf114eb5fb974fbdf1b62374d59be  adhoc-crypto-android-arm64.so
+b19f237769382106c585b0dbcde3fbe4d0b4127242f54c9c5856fc5003bb8c37  adhoc-crypto-android-x64.so
+2cd37f09bb453601687322366d9bde6a7d30eec448d9343f152c33a7ca89bfd8  adhoc-crypto-android-x86.so
+bffed9074e8b450a5de3da996a7a9bb0f392f94551bd5c33b25b1c1d697f82a0  adhoc-crypto-freebsd-x64.so
+1db44bef650e3a1f06fddb1cdbfde85a1bd9725d6db5a137e9b52ac2fc2f4687  adhoc-crypto-linux-arm.so
+bc209bcc9211ce75b0a7a8e6d82411e8d4e20ec16e427d41c0b127cd53a624ba  adhoc-crypto-linux-arm64.so
+4ca6876e362ecf5498f7444a73470cb7203ec8d10ac99d91c430ba9c56b9c27c  adhoc-crypto-linux-musl-arm64.so
+9e2b5861a46d792ccb4561a4153d0062db2bfaa530093c96779b086cc6860f96  adhoc-crypto-linux-musl-x64.so
+5365cf50aa1e74471e16d32d299ce8d1f36f64e59d318d447c21d72f1d49d1af  adhoc-crypto-linux-riscv64.so
+b54a35dce18570a7584cc4f0bcaa6f2533e0a056f6d9dee9c6c593e8f329f9d6  adhoc-crypto-linux-x64.so
+112352327fa88569c704e69d43c4dddefb634fe8efb77e1583b6a502a5e6b912  adhoc-crypto-linux-x86.so
+c378cafc0b9374b0c3571c1f9dc9cc5f8c4829b31d56c69e212579de1308c055  adhoc-crypto-osx-arm64.dylib
+fb7aed4ccc389bd1e1be37ce8c8c2ffca78973187547b9fa5506385605795598  adhoc-crypto-osx-x64.dylib
+82f0f3e864b9502406624df78b95c9e7a40cb6f36de5e62e2da15f5d2fcb9039  adhoc-crypto-win-arm64.dll
+b3e9c7486ace324edcf67d693d6c5cd0048f364767273069688148a9820f79dc  adhoc-crypto-win-x64.dll
+ea0be51df12298c9d1b21feef5714ff72301c5bee12b901c2a0f9fca6dd3c4b2  adhoc-crypto-win-x86.dll

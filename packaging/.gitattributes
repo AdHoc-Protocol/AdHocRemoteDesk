@@ -1,0 +1,5 @@
+# the scripts run on Linux and macOS: a checkout on Windows must keep their line ends
+*.sh text eol=lf
+*.service text eol=lf
+*.plist text eol=lf
+*.yaml text eol=lf
